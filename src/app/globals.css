@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #fbfbfb;
+  --color-foreground: #002842;
+  --color-primary: #FFD100;
+  --color-primary-dark: #e6bc00;
+  --color-blue: #2B59FF;
+  --color-blue-light: #E5EEFF;
+  --color-navy: #002842;
+  --color-text: #2E3031;
+  --color-muted: #59606D;
+  --color-border: #E6E6E6;
+  --color-card: #ffffff;
+  --color-lavender: #E5EEFF;
+  --color-cream: #FFF8E1;
+  --color-pink: #FFE5F0;
+  --color-mint: #E5FFF0;
+  --color-badge-best: #FF6B35;
+  --color-badge-new: #2B59FF;
+  --color-badge-charity: #e84393;
+  --color-success: #10b981;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Readex Pro", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-primary); color: var(--color-navy); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+
+.anim-fade-up { animation: fadeUp 0.6s ease-out forwards; }
+.anim-float { animation: floatY 3.5s ease-in-out infinite; }
+.anim-wiggle { animation: wiggle 2s ease-in-out infinite; }
+.anim-scale-in { animation: scaleIn 0.5s ease-out forwards; }
+
+/* Squircle shape for icons */
+.squircle {
+  border-radius: 22%;
+}
+
+/* Blob image container */
+.blob-shape {
+  border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%;
+}
+
+/* Scribble underline effect */
+.scribble-underline {
+  position: relative;
+  display: inline-block;
+}
+.scribble-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  right: -4px;
+  height: 10px;
+  background: var(--color-primary);
+  border-radius: 4px;
+  z-index: -1;
+  transform: rotate(-1deg);
+}
+
+/* Italic highlight word */
+.highlight-word {
+  font-style: italic;
+  color: var(--color-primary-dark);
+  position: relative;
+}
+
+/* Hand-drawn circle decoration */
+.hand-circle {
+  position: relative;
+}
+.hand-circle::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  opacity: 0.3;
+  transform: rotate(-3deg);
+}
+
+/* Product hover */
+.product-hover {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
+}
+.product-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+}
+
+/* Doodle decorations */
+.doodle-bone { opacity: 0.15; }
+.doodle-paw { opacity: 0.1; }
+.doodle-star { color: var(--color-primary); }
+
+/* Filter checkbox */
+.filter-box {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--color-border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  flex-shrink: 0;
+}
+.filter-box:checked {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+.filter-box:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
